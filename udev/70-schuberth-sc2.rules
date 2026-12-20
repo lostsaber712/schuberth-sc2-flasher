@@ -1,0 +1,5 @@
+# Schuberth SC2 / Sena Technologies USB HID & USB access (rootless via systemd uaccess)
+# Must be installed with a priority < 73 (e.g. /etc/udev/rules.d/70-schuberth-sc2.rules)
+# so that 73-seat-late.rules processes TAG+="uaccess".
+SUBSYSTEM=="hidraw", ATTRS{idVendor}=="092b", TAG+="uaccess", MODE="0660"
+SUBSYSTEM=="usb", ATTR{idVendor}=="092b", TAG+="uaccess", MODE="0660"
